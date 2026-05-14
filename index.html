@@ -1,0 +1,41 @@
+# #Guacamole — hashtaguacamole.com
+
+El sitio número uno del aguacate michoacano.
+
+## Project structure
+
+```
+hashtaguacamole/
+├── index.html      # Main website
+├── logo.png        # #Guacamole brand logo
+└── README.md       # This file
+```
+
+## How to deploy on Netlify (free)
+
+1. Go to https://netlify.com and sign up for free
+2. On your dashboard, drag and drop the entire `hashtaguacamole` folder
+3. Your site will be live instantly on a Netlify URL
+4. Go to Site settings → Domain management → Add custom domain
+5. Type `hashtaguacamole.com` and follow Netlify's nameserver instructions
+6. Paste those nameservers into your domain registrar (GoDaddy, Namecheap, etc.)
+7. Wait 10–30 minutes — your site is live!
+
+## Daily price updates
+
+Prices are currently hardcoded in `index.html` inside the `prices` array in the `<script>` section at the bottom. To update prices daily, search for:
+
+```js
+const prices = [
+  {cat:'Productor', name:'Hass de primera', val:28, ...},
+  ...
+]
+```
+
+Change the `val` numbers each day. A future version can connect to a live API.
+
+## Built with
+
+- HTML, CSS, JavaScript (no frameworks needed)
+- Google Fonts: Righteous + Nunito
+- Hosted on Netlify (recommended)
