@@ -1,41 +1,389 @@
-# #Guacamole — hashtaguacamole.com
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>#Guacamole — Precios del Aguacate · Michoacán</title>
+<link href="https://fonts.googleapis.com/css2?family=Righteous&family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --fiesta-green:#1a6b2f;
+  --fiesta-yellow:#f5c800;
+  --fiesta-red:#c0392b;
+  --fiesta-pink:#e91e8c;
+  --fiesta-teal:#00897b;
+  --fiesta-orange:#e65100;
+  --cream:#fffdf5;
+  --dark:#1a1a0e;
+}
+body{font-family:'Nunito',sans-serif;background:var(--cream);color:var(--dark)}
 
-El sitio número uno del aguacate michoacano.
+.papel-banner{
+  background:var(--fiesta-green);
+  display:flex;align-items:flex-end;justify-content:center;
+  padding:0;overflow:hidden;height:34px;
+}
+.papel-strip{display:flex}
+.papel-tri{width:28px;height:28px;clip-path:polygon(50% 100%,0 0,100% 0);flex-shrink:0}
 
-## Project structure
+nav{
+  background:var(--fiesta-green);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0.5rem 1.5rem;border-bottom:4px solid var(--fiesta-yellow);
+  gap:1rem;
+}
+.nav-logo-wrap{display:flex;align-items:center;gap:10px;text-decoration:none}
+.nav-logo-img{
+  height:52px;width:52px;object-fit:contain;
+  border-radius:50%;border:2px solid var(--fiesta-yellow);
+  background:white;
+}
+.nav-logo-text{
+  font-family:'Righteous',cursive;font-size:1.3rem;
+  color:var(--fiesta-yellow);line-height:1;
+}
+.nav-logo-text small{
+  display:block;font-family:'Nunito',sans-serif;
+  font-size:0.62rem;color:rgba(255,255,255,0.55);
+  font-weight:700;letter-spacing:0.08em;text-transform:uppercase;margin-top:1px;
+}
+.nav-links{display:flex;gap:1.25rem;flex-wrap:wrap}
+.nav-links a{
+  color:white;text-decoration:none;font-size:0.82rem;
+  font-weight:700;text-transform:uppercase;letter-spacing:0.06em;
+  border-bottom:2px solid transparent;transition:border-color 0.2s;padding-bottom:2px;
+}
+.nav-links a:hover{border-color:var(--fiesta-yellow)}
+.live-pill{
+  background:var(--fiesta-red);color:white;
+  font-size:0.72rem;font-weight:900;padding:4px 12px;
+  border-radius:20px;letter-spacing:0.05em;text-transform:uppercase;
+  animation:blink 1.4s infinite;white-space:nowrap;
+}
+@keyframes blink{0%,100%{opacity:1}50%{opacity:0.6}}
 
-```
-hashtaguacamole/
-├── index.html      # Main website
-├── logo.png        # #Guacamole brand logo
-└── README.md       # This file
-```
+.hero{
+  background:var(--fiesta-green);
+  padding:3.5rem 2rem 3rem;text-align:center;
+  position:relative;overflow:hidden;
+}
+.hero-logo-big{
+  width:160px;height:160px;object-fit:contain;
+  border-radius:50%;border:4px solid var(--fiesta-yellow);
+  background:white;margin:0 auto 1.5rem;display:block;
+  box-shadow:0 8px 32px rgba(0,0,0,0.25);
+}
+.hero-tag{
+  display:inline-block;
+  background:var(--fiesta-yellow);color:var(--fiesta-green);
+  font-size:0.75rem;font-weight:900;text-transform:uppercase;
+  letter-spacing:0.15em;padding:4px 16px;border-radius:4px;
+  margin-bottom:1.2rem;
+}
+.hero h1{
+  font-family:'Righteous',cursive;
+  font-size:clamp(2.5rem,7vw,4.5rem);
+  color:white;line-height:1;margin-bottom:0.3rem;
+  text-shadow:4px 4px 0 rgba(0,0,0,0.2);
+}
+.hero h1 .hash{color:var(--fiesta-yellow)}
+.hero-sub{
+  color:rgba(255,255,255,0.85);font-size:1rem;
+  max-width:520px;margin:1rem auto 2rem;line-height:1.6;
+}
+.hero-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap}
+.btn-fiesta{
+  background:var(--fiesta-yellow);color:var(--fiesta-green);
+  padding:0.8rem 2rem;border-radius:6px;font-weight:900;
+  font-size:0.9rem;text-decoration:none;border:none;cursor:pointer;
+  text-transform:uppercase;letter-spacing:0.05em;
+  transition:transform 0.15s;font-family:'Nunito',sans-serif;
+}
+.btn-fiesta:hover{transform:translateY(-2px)}
+.btn-outline-w{
+  background:transparent;color:white;
+  padding:0.8rem 2rem;border-radius:6px;font-weight:700;
+  font-size:0.9rem;text-decoration:none;
+  border:2px solid rgba(255,255,255,0.5);cursor:pointer;
+  transition:border-color 0.15s;font-family:'Nunito',sans-serif;
+}
+.btn-outline-w:hover{border-color:white}
 
-## How to deploy on Netlify (free)
+.fiesta-divider{
+  height:16px;background:repeating-linear-gradient(
+    90deg,
+    var(--fiesta-yellow) 0px,var(--fiesta-yellow) 20px,
+    var(--fiesta-red) 20px,var(--fiesta-red) 40px,
+    var(--fiesta-pink) 40px,var(--fiesta-pink) 60px,
+    var(--fiesta-teal) 60px,var(--fiesta-teal) 80px,
+    var(--fiesta-orange) 80px,var(--fiesta-orange) 100px,
+    var(--fiesta-green) 100px,var(--fiesta-green) 120px
+  );
+}
 
-1. Go to https://netlify.com and sign up for free
-2. On your dashboard, drag and drop the entire `hashtaguacamole` folder
-3. Your site will be live instantly on a Netlify URL
-4. Go to Site settings → Domain management → Add custom domain
-5. Type `hashtaguacamole.com` and follow Netlify's nameserver instructions
-6. Paste those nameservers into your domain registrar (GoDaddy, Namecheap, etc.)
-7. Wait 10–30 minutes — your site is live!
+.stats-row{
+  display:flex;justify-content:space-around;flex-wrap:wrap;
+  background:var(--dark);padding:1.25rem 2rem;gap:1rem;
+}
+.stat{text-align:center}
+.stat-num{font-family:'Righteous',cursive;font-size:2rem;color:var(--fiesta-yellow)}
+.stat-label{font-size:0.72rem;color:rgba(255,255,255,0.55);text-transform:uppercase;letter-spacing:0.08em}
 
-## Daily price updates
+.price-section{background:white;padding:2.5rem 1.5rem;border-top:6px solid var(--fiesta-yellow)}
+.price-header{display:flex;align-items:flex-start;justify-content:space-between;flex-wrap:wrap;gap:1rem;margin-bottom:1.5rem}
+.price-title{font-family:'Righteous',cursive;font-size:1.8rem;color:var(--fiesta-green)}
+.price-title small{display:block;font-family:'Nunito',sans-serif;font-size:0.78rem;color:#999;font-weight:400;margin-top:2px}
+.live-badge{
+  display:flex;align-items:center;gap:6px;
+  background:#fef3f3;border:1.5px solid #f5c6c6;
+  border-radius:20px;padding:4px 12px;
+  font-size:0.78rem;color:var(--fiesta-red);font-weight:700;
+}
+.dot{width:7px;height:7px;border-radius:50%;background:var(--fiesta-red);animation:blink 1.2s infinite}
 
-Prices are currently hardcoded in `index.html` inside the `prices` array in the `<script>` section at the bottom. To update prices daily, search for:
+.price-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1rem}
+.price-card{
+  border-radius:10px;padding:1.25rem;
+  border:2px solid #f0ede4;position:relative;
+  transition:transform 0.2s,border-color 0.2s;background:var(--cream);
+}
+.price-card:hover{transform:translateY(-3px);border-color:var(--fiesta-yellow)}
+.price-card-cat{font-size:0.68rem;text-transform:uppercase;letter-spacing:0.1em;color:#aaa;font-weight:700;margin-bottom:4px}
+.price-card-name{font-family:'Righteous',cursive;font-size:1rem;color:var(--fiesta-green);margin-bottom:0.75rem}
+.price-big{font-size:2.2rem;font-weight:900;color:var(--dark);line-height:1}
+.price-big span{font-size:1rem;font-weight:400;color:#aaa}
+.price-unit{font-size:0.75rem;color:#aaa;margin-top:2px}
+.change-badge{position:absolute;top:12px;right:12px;font-size:0.7rem;font-weight:900;padding:3px 9px;border-radius:20px}
+.up{background:#fce8e8;color:#b71c1c}
+.dn{background:#e8f5e9;color:#1b5e20}
+.eq{background:#fff8e1;color:#e65100}
 
-```js
-const prices = [
-  {cat:'Productor', name:'Hass de primera', val:28, ...},
-  ...
-]
-```
+.section{padding:3rem 1.5rem}
+.section-dark{background:var(--fiesta-green)}
+.section-heading{font-family:'Righteous',cursive;font-size:2rem;color:var(--fiesta-green);margin-bottom:0.3rem}
+.section-dark .section-heading{color:var(--fiesta-yellow)}
+.section-sub{font-size:0.9rem;color:#888;margin-bottom:2rem}
+.section-dark .section-sub{color:rgba(255,255,255,0.55)}
 
-Change the `val` numbers each day. A future version can connect to a live API.
+.recipe-scroll{display:flex;gap:0.75rem;overflow-x:auto;padding-bottom:0.75rem}
+.recipe-tag{
+  flex:0 0 auto;background:var(--fiesta-green);color:white;
+  border-radius:30px;padding:0.55rem 1.2rem;
+  font-size:0.85rem;font-weight:700;white-space:nowrap;cursor:pointer;
+  border:2px solid var(--fiesta-green);transition:all 0.2s;
+}
+.recipe-tag:hover{background:var(--fiesta-yellow);color:var(--fiesta-green);border-color:var(--fiesta-yellow)}
 
-## Built with
+.cards-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:1.25rem;margin-top:1.5rem}
+.card{background:white;border-radius:12px;border:2px solid #f0ede4;overflow:hidden;transition:transform 0.2s,border-color 0.2s}
+.card:hover{transform:translateY(-4px);border-color:var(--fiesta-yellow)}
+.card-color-bar{height:8px}
+.card-body{padding:1.25rem}
+.card-eyebrow{font-size:0.68rem;text-transform:uppercase;letter-spacing:0.1em;font-weight:900;margin-bottom:4px}
+.card-title{font-family:'Righteous',cursive;font-size:1rem;color:var(--dark);margin-bottom:5px}
+.card-desc{font-size:0.83rem;color:#777;line-height:1.5}
 
-- HTML, CSS, JavaScript (no frameworks needed)
-- Google Fonts: Righteous + Nunito
-- Hosted on Netlify (recommended)
+.news-card{background:rgba(255,255,255,0.08);border-radius:10px;border:1.5px solid rgba(255,255,255,0.15);padding:1.25rem;transition:border-color 0.2s}
+.news-card:hover{border-color:var(--fiesta-yellow)}
+.news-eyebrow{font-size:0.68rem;text-transform:uppercase;letter-spacing:0.1em;font-weight:900;color:var(--fiesta-yellow);margin-bottom:4px}
+.news-title{font-family:'Righteous',cursive;font-size:0.95rem;color:white;margin-bottom:5px}
+.news-desc{font-size:0.82rem;color:rgba(255,255,255,0.55);line-height:1.5}
+
+.newsletter{background:var(--dark);padding:3rem 1.5rem;text-align:center}
+.newsletter h3{font-family:'Righteous',cursive;font-size:1.8rem;color:var(--fiesta-yellow);margin-bottom:0.4rem}
+.newsletter p{color:rgba(255,255,255,0.55);font-size:0.9rem;margin-bottom:1.5rem}
+.nl-form{display:flex;gap:0.75rem;justify-content:center;flex-wrap:wrap}
+.nl-form input{
+  padding:0.75rem 1.25rem;border-radius:6px;
+  border:2px solid #333;background:#111;color:white;
+  font-size:0.9rem;min-width:240px;font-family:'Nunito',sans-serif;
+}
+.nl-form input:focus{outline:none;border-color:var(--fiesta-yellow)}
+
+footer{
+  background:var(--fiesta-green);border-top:6px solid var(--fiesta-yellow);
+  padding:1.5rem 2rem;display:flex;justify-content:space-between;
+  align-items:center;flex-wrap:wrap;gap:1rem;
+}
+.foot-logo{display:flex;align-items:center;gap:10px}
+.foot-logo img{height:40px;width:40px;object-fit:contain;border-radius:50%;border:2px solid var(--fiesta-yellow);background:white}
+.foot-logo span{font-family:'Righteous',cursive;font-size:1rem;color:var(--fiesta-yellow)}
+footer p{font-size:0.78rem;color:rgba(255,255,255,0.45)}
+.foot-links{display:flex;gap:1rem}
+.foot-links a{color:rgba(255,255,255,0.55);text-decoration:none;font-size:0.78rem;font-weight:700}
+.foot-links a:hover{color:var(--fiesta-yellow)}
+</style>
+</head>
+<body>
+
+<div class="papel-banner"><div class="papel-strip" id="papel"></div></div>
+
+<nav>
+  <a class="nav-logo-wrap" href="#">
+    <img class="nav-logo-img" src="logo.png" alt="#Guacamole logo" />
+    <div class="nav-logo-text">
+      #Guacamole
+      <small>Michoacán · México</small>
+    </div>
+  </a>
+  <div class="nav-links">
+    <a href="#precios">Precios</a>
+    <a href="#recetas">Recetas</a>
+    <a href="#blog">Blog</a>
+    <a href="#michoacan">Michoacán</a>
+    <a href="#comunidad">Comunidad</a>
+  </div>
+  <div class="live-pill">🔴 Precios en vivo</div>
+</nav>
+
+<section class="hero">
+  <img class="hero-logo-big" src="logo.png" alt="#Guacamole — avocado logo" />
+  <div class="hero-tag">Uruapan · Michoacán · Para el mundo</div>
+  <h1><span class="hash">#</span>Guacamole</h1>
+  <p class="hero-sub">El sitio número uno del aguacate michoacano — precios diarios para productores y compradores, recetas tradicionales, y todo lo que necesitas saber del fruto más amado de México.</p>
+  <div class="hero-btns">
+    <a href="#precios" class="btn-fiesta">Ver precios de hoy</a>
+    <a href="#recetas" class="btn-outline-w">Explorar recetas</a>
+  </div>
+</section>
+
+<div class="fiesta-divider"></div>
+
+<div class="stats-row">
+  <div class="stat"><div class="stat-num">1.1M</div><div class="stat-label">toneladas / año</div></div>
+  <div class="stat"><div class="stat-num">80%</div><div class="stat-label">producción nacional</div></div>
+  <div class="stat"><div class="stat-num">+180</div><div class="stat-label">países importadores</div></div>
+  <div class="stat"><div class="stat-num">32</div><div class="stat-label">municipios productores</div></div>
+</div>
+
+<section class="price-section" id="precios">
+  <div class="price-header">
+    <div class="price-title">Precios de hoy<small id="fecha">Cargando...</small></div>
+    <div class="live-badge"><div class="dot"></div>Actualizado diariamente</div>
+  </div>
+  <div class="price-grid" id="pgrid"></div>
+  <p style="font-size:0.75rem;color:#bbb;text-align:right;margin-top:1rem">Mercado de Origen, Uruapan · Precios en pesos mexicanos (MXN)</p>
+  <div style="text-align:center;margin-top:1.5rem">
+    <p style="font-size:0.85rem;color:#888;margin-bottom:0.75rem">¿Eres productor o comprador? Recibe alertas cuando el precio cambia.</p>
+    <button class="btn-fiesta" onclick="alert('¡Alertas próximamente!')">Activar alertas de precio</button>
+  </div>
+</section>
+
+<div class="fiesta-divider"></div>
+
+<section class="section" id="recetas">
+  <div class="section-heading">Recetas con aguacate</div>
+  <div class="section-sub">De Michoacán al mundo — lo clásico y lo inesperado</div>
+  <div class="recipe-scroll">
+    <div class="recipe-tag">Guacamole clásico</div>
+    <div class="recipe-tag">Tacos de aguacate</div>
+    <div class="recipe-tag">Avocado toast</div>
+    <div class="recipe-tag">Ensalada verde</div>
+    <div class="recipe-tag">Helado de aguacate</div>
+    <div class="recipe-tag">Salsa huichol</div>
+    <div class="recipe-tag">Smoothie verde</div>
+    <div class="recipe-tag">Crema de aguacate</div>
+  </div>
+  <div class="cards-grid">
+    <div class="card">
+      <div class="card-color-bar" style="background:#1a6b2f"></div>
+      <div class="card-body">
+        <div class="card-eyebrow" style="color:#1a6b2f">Clásico · Michoacán</div>
+        <div class="card-title">Guacamole tradicional</div>
+        <div class="card-desc">La receta original de los huertos de Tancítaro. Aguacate Hass, limón, cilantro, serrano y amor.</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-color-bar" style="background:#e65100"></div>
+      <div class="card-body">
+        <div class="card-eyebrow" style="color:#e65100">Fusión · Internacional</div>
+        <div class="card-title">Avocado toast con habanero</div>
+        <div class="card-desc">El favorito global con un toque purépecha. Pan artesanal, aguacate cremoso y habanero local.</div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-color-bar" style="background:#e91e8c"></div>
+      <div class="card-body">
+        <div class="card-eyebrow" style="color:#e91e8c">Postre · Sorpresa</div>
+        <div class="card-title">Nieve de aguacate</div>
+        <div class="card-desc">La joya de las neverías de Pátzcuaro. Suave, cremosa, con un toque de vainilla de Papantla.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="fiesta-divider"></div>
+
+<section class="section section-dark" id="blog">
+  <div class="section-heading">Blog y noticias</div>
+  <div class="section-sub">Lo último del mundo aguacatero</div>
+  <div class="cards-grid">
+    <div class="news-card">
+      <div class="news-eyebrow">Mercado</div>
+      <div class="news-title">El Hass alcanza nuevo récord de exportación</div>
+      <div class="news-desc">Michoacán bate su propio récord en el primer trimestre de 2025 con envíos a 47 países.</div>
+    </div>
+    <div class="news-card">
+      <div class="news-eyebrow">Cultivo</div>
+      <div class="news-title">Nuevas técnicas de riego para la temporada seca</div>
+      <div class="news-desc">Productores de Peribán comparten cómo redujeron el consumo de agua un 30% sin perder calidad.</div>
+    </div>
+    <div class="news-card">
+      <div class="news-eyebrow">Comunidad</div>
+      <div class="news-title">Festival del Aguacate 2025: convocatoria abierta</div>
+      <div class="news-desc">Uruapan prepara su festival más grande con más de 80 expositores de todo Michoacán.</div>
+    </div>
+  </div>
+</section>
+
+<div class="fiesta-divider"></div>
+
+<section class="newsletter">
+  <h3>Precios cada mañana</h3>
+  <p>Para productores, compradores y amantes del aguacate — directo a tu correo.</p>
+  <div class="nl-form">
+    <input type="email" placeholder="tu@correo.com" />
+    <button class="btn-fiesta">Suscribirme gratis</button>
+  </div>
+</section>
+
+<footer>
+  <div class="foot-logo">
+    <img src="logo.png" alt="logo" />
+    <span>#Guacamole</span>
+  </div>
+  <p>© 2025 hashtaguacamole.com · Uruapan, Michoacán</p>
+  <div class="foot-links">
+    <a href="#precios">Precios</a>
+    <a href="#recetas">Recetas</a>
+    <a href="#blog">Blog</a>
+    <a href="#">Contacto</a>
+  </div>
+</footer>
+
+<script>
+const colors=['#f5c800','#c0392b','#e91e8c','#00897b','#e65100','#1a6b2f','#7b1fa2','#0277bd'];
+const papel=document.getElementById('papel');
+for(let i=0;i<36;i++){const d=document.createElement('div');d.className='papel-tri';d.style.background=colors[i%colors.length];papel.appendChild(d);}
+
+const prices=[
+  {cat:'Productor',name:'Hass de primera',val:28,unit:'por kg',change:'+1.50',dir:'up'},
+  {cat:'Mayoreo',name:'Hass estándar',val:34,unit:'por kg',change:'–0.80',dir:'dn'},
+  {cat:'Exportación',name:'Hass premium',val:52,unit:'por kg',change:'=',dir:'eq'},
+  {cat:'Menudeo',name:'Hass por pieza',val:18,unit:'por pieza',change:'+0.50',dir:'up'},
+  {cat:'Fuerte',name:'Aguacate Fuerte',val:21,unit:'por kg',change:'–1.00',dir:'dn'},
+  {cat:'Criollo',name:'Criollo regional',val:15,unit:'por kg',change:'=',dir:'eq'},
+];
+const arrow={up:'▲',dn:'▼',eq:'●'};
+const grid=document.getElementById('pgrid');
+prices.forEach(p=>{
+  const c=document.createElement('div');c.className='price-card';
+  c.innerHTML=`<div class="price-card-cat">${p.cat}</div><div class="price-card-name">${p.name}</div><div class="price-big">$${p.val}<span> MXN</span></div><div class="price-unit">${p.unit}</div><div class="change-badge ${p.dir}">${arrow[p.dir]} ${p.change}</div>`;
+  grid.appendChild(c);
+});
+
+document.getElementById('fecha').textContent='Última actualización: '+new Date().toLocaleDateString('es-MX',{weekday:'long',year:'numeric',month:'long',day:'numeric'});
+</script>
+</body>
+</html>
